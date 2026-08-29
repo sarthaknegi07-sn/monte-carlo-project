@@ -1,40 +1,55 @@
 # Monte Carlo Stock Price Simulator
 
-This project is a web-based application that simulates future stock prices using the Monte Carlo method.
+A web-based stock price simulation application that uses the Monte Carlo method to generate multiple possible future stock price paths based on user-defined inputs such as initial price, volatility, simulation period, and number of simulations.
 
-## What we have done today
+## Overview
 
-*   Set up a new project structure with a Flask backend and a web frontend.
-*   Created a Python backend with Flask to perform the Monte Carlo simulation.
-*   Developed an HTML, CSS, and JavaScript frontend to provide an interactive user interface.
-*   Established communication between the frontend and backend using a JSON API.
-*   The application is now fully functional and can be run locally.
+The application provides an interactive interface where users can enter stock parameters and run multiple Monte Carlo simulations. The Flask backend performs the simulation and statistical analysis, while the frontend displays the results and simulated price paths using Chart.js.
 
-## Algorithms Used
+## Features
 
-*   **Monte Carlo Simulation:** The core of the application is the Monte Carlo simulation, which models the future stock price by generating a large number of random paths. Each path is a sequence of daily price changes, where each change is a random step determined by the stock's volatility.
-*   **Statistical Analysis:** After running the simulations, the application performs a statistical analysis of the results. It calculates the average final price, the best and worst-case scenarios (maximum and minimum final prices), and the probability of reaching a target price.
+- Monte Carlo simulation for generating multiple possible stock price paths
+- User-defined initial stock price
+- User-defined daily volatility
+- Custom simulation period
+- Configurable number of simulations
+- Optional target price input
+- Average final price calculation
+- Best-case final price calculation
+- Worst-case final price calculation
+- Probability of reaching the target price
+- Interactive visualization of simulated price paths
+- JSON-based communication between frontend and backend
 
-## Data Structures
+## Tech Stack
 
-*   **NumPy Arrays:** The backend uses NumPy arrays to efficiently store and process the simulated price paths.
-*   **Pandas DataFrames:** Pandas DataFrames are used for data analysis and manipulation of the simulation results.
-*   **JSON:** JSON is the data format used for communication between the frontend and backend.
+### Backend
+- Python
+- Flask
+- NumPy
+- Pandas
 
-## Libraries Used
+### Frontend
+- HTML
+- CSS
+- JavaScript
+- Chart.js
 
-### Backend (Python)
+## System Workflow
 
-*   **Flask:** A micro web framework for Python, used to create the backend API.
-*   **NumPy:** A library for numerical computing in Python, used for the Monte Carlo simulation.
-*   **Pandas:** A library for data manipulation and analysis.
-
-### Frontend (JavaScript)
-
-*   **Chart.js:** A JavaScript library for creating interactive charts and graphs.
-
-## How to Run
-
-1.  **Install dependencies:** Open a terminal in the project directory and run `pip install -r requirements.txt`.
-2.  **Run the backend:** In the same terminal, run `python app.py`.
-3.  **Open in browser:** Open your web browser and go to `http://127.0.0.1:5000`.
+```text
+User Input
+    ↓
+JavaScript Frontend
+    ↓
+JSON POST Request
+    ↓
+Flask API (/simulate)
+    ↓
+Monte Carlo Simulation
+    ↓
+Statistical Analysis
+    ↓
+JSON Response
+    ↓
+Results + Chart.js Visualization
